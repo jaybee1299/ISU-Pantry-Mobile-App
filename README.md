@@ -298,3 +298,156 @@ Keeping these data stores separate allows each database to serve a different pur
 7. Users can also submit pantry questions to the AI assistant.
 8. The AI assistant searches ChromaDB and returns relevant information from the verified pantry FAQ dataset.
 
+
+## Task 3 – AI Integration, System Testing, and Evaluation
+
+### Project Progress
+
+The ISU School Pantry application now has a working web-based prototype that supports pantry user registration, volunteer registration, and an AI assistant.
+
+The application was developed using Flask and Python. It uses SQLite to store signup information and ChromaDB to retrieve relevant pantry information.
+
+The AI assistant has also been integrated with Qwen 2.5 (3B), which runs locally through Ollama.
+
+### Technologies Used
+
+- **Python and Flask:** Backend application and API endpoints.
+- **HTML, CSS, and JavaScript:** Web interface.
+- **SQLite:** Stores pantry user and volunteer signup information.
+- **Sentence Transformers:** Converts questions and pantry FAQ records into vector embeddings.
+- **ChromaDB:** Stores and searches the pantry FAQ embeddings.
+- **Qwen 2.5 (3B):** Generates natural-language responses.
+- **Ollama:** Runs the Qwen model locally.
+
+### System Architecture
+
+The application has two main workflows.
+
+**AI Assistant Workflow**
+
+1. A user enters a question about the pantry.
+2. Flask receives the question through `/api/ask`.
+3. Sentence Transformers converts the question into an embedding.
+4. ChromaDB searches the stored FAQ records.
+5. The application retrieves relevant pantry information.
+6. The retrieved information is provided to Qwen through Ollama.
+7. Qwen generates a response based on the reference information.
+8. The application displays the response and its source.
+
+If Qwen is unavailable, the application can return the retrieved FAQ answer instead.
+
+**Signup Workflow**
+
+1. A user opens the application.
+2. The user selects Pantry User or Volunteer.
+3. The user enters their name, email, phone number, and availability.
+4. Flask receives the information through `/api/signup`.
+5. The backend validates the required fields.
+6. SQLite stores the signup record.
+7. The application returns a confirmation message.
+
+### Running the Application Locally
+
+The following instructions describe the Windows development environment used for this prototype.
+
+**1. Install Python dependencies**
+
+From the project folder, run:
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+**2. Build the pantry FAQ vector database**
+
+```powershell
+python scripts/build_vector_db.py
+```
+
+**3. Install Ollama**
+
+Download and install Ollama from https://ollama.com/download.
+
+**4. Download the Qwen model**
+
+```powershell
+ollama pull qwen2.5:3b
+```
+
+**5. Start Ollama**
+
+Make sure the Ollama application or local service is running.
+
+**6. Start the Flask application**
+
+```powershell
+python app/app.py
+```
+
+**7. Open the website**
+
+Visit:
+
+http://127.0.0.1:5000/
+
+The application should display the signup form and AI assistant.
+
+### Testing and Results
+
+The prototype was tested locally using Visual Studio Code and a web browser.
+
+| Test | Result |
+|---|---|
+| Start Flask application | Passed |
+| Load pantry website | Passed |
+| Retrieve pantry FAQ information | Passed |
+| Generate an AI response using Qwen | Passed |
+| Display the reference source | Passed |
+| Submit pantry user registration | Passed |
+| Save pantry user information in SQLite | Passed |
+| Submit volunteer registration | Passed |
+| Save volunteer information in SQLite | Passed |
+
+The SQLite database was checked directly to confirm that signup information was saved. Both `pantry_user` and `volunteer` records were found.
+
+The AI assistant was also tested using pantry-related questions, including eligibility and volunteer opportunities. The application successfully returned answers using the pantry reference data.
+
+### Reliability and Error Handling
+
+The application includes basic input validation for signup submissions and checks that users enter a question before submitting it to the AI assistant.
+
+The AI assistant uses verified pantry reference data to reduce the risk of providing unrelated information. If the local Qwen service is unavailable, the application can use the retrieved FAQ response as a fallback.
+
+The application is currently intended for local development and demonstration.
+
+### Performance Considerations
+
+The FAQ dataset contains only 10 records, so the vector search workload is relatively small.
+
+The Qwen model runs locally, meaning response time depends on the computer's available memory and processing resources.
+
+The current prototype has not undergone formal load testing or performance benchmarking.
+
+### Current Limitations
+
+- The application currently runs as a local web prototype rather than a deployed mobile application.
+- The FAQ dataset contains only 10 records.
+- Signup information is stored, but full account authentication has not been implemented.
+- Volunteer scheduling is not yet available.
+- The application has not been tested with real pantry users.
+- Additional security and privacy controls would be necessary before production deployment.
+
+### Future Improvements
+
+Future development could include user authentication, volunteer scheduling, expanded pantry reference data, additional input validation, and deployment to a secure hosting environment.
+
+The application could also be improved through additional AI response testing, performance measurements, and feedback from pantry staff and users.
+
+### Conclusion
+
+The third development stage demonstrates that the main components of the ISU School Pantry prototype can work together.
+
+The application can accept pantry user and volunteer signup submissions, save information in SQLite, retrieve pantry information using ChromaDB, and generate responses using Qwen through Ollama.
+
+These results provide a foundation for future development into a more complete pantry registration and assistance system.
+
