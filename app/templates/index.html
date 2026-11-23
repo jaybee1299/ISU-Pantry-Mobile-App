@@ -1,289 +1,477 @@
+
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ISU School Pantry</title>
+
+  <title>ISU School Street Pantry | AI Assistant</title>
+
   <link rel="stylesheet" href="/static/style.css">
 </head>
 
 <body>
 
-  <!-- Prototype 2 Signup Section -->
-  <main class="card">
-    <h1>ISU School Pantry</h1>
+  <!-- Website Header -->
+  <header class="site-header">
+    <div class="header-content">
 
-    <p class="intro">
-      Sign up as a pantry user or volunteer, or use the AI assistant
-      to ask questions about pantry services.
-    </p>
+      <div class="brand">
+        <div class="brand-icon">ISU</div>
 
-    <h2>Pantry Signup</h2>
+        <div>
+          <h1>School Street Pantry</h1>
+          <p>Illinois State University</p>
+        </div>
+      </div>
 
-    <label for="signup-type">I want to sign up as:</label>
-    <select id="signup-type">
-      <option value="pantry_user">Pantry User</option>
-      <option value="volunteer">Volunteer</option>
-    </select>
+      <span class="header-badge">
+        AI-Powered Pantry Assistant
+      </span>
 
-    <label for="name">Name</label>
-    <input
-      type="text"
-      id="name"
-      placeholder="Enter your name"
-    >
-
-    <label for="email">Email</label>
-    <input
-      type="email"
-      id="email"
-      placeholder="Enter your email"
-    >
-
-    <label for="phone">Phone</label>
-    <input
-      type="tel"
-      id="phone"
-      placeholder="Enter your phone number"
-    >
-
-    <label for="availability">Availability / Notes</label>
-    <textarea
-      id="availability"
-      rows="3"
-      placeholder="Example: Available Saturday mornings"
-    ></textarea>
-
-    <button id="signup-button">Submit Signup</button>
-
-    <section id="signup-result" class="result hidden">
-      <h2>Signup Status</h2>
-      <p id="signup-message"></p>
-    </section>
-  </main>
-
-
-  <!-- Existing AI Assistant -->
-  <main class="card">
-    <h1>ISU School Pantry Assistant</h1>
-
-    <p class="intro">
-      Ask a question about pantry services, eligibility, registration,
-      location, or volunteer opportunities.
-    </p>
-
-    <div class="quick-actions">
-      <button data-question="Who can use the pantry?">
-        Eligibility
-      </button>
-
-      <button data-question="Where is the pantry located?">
-        Location
-      </button>
-
-      <button data-question="How can I volunteer?">
-        Volunteer
-      </button>
     </div>
+  </header>
 
-    <label for="question">Your question</label>
 
-    <textarea
-      id="question"
-      rows="4"
-      placeholder="Example: How can I volunteer?"
-    ></textarea>
+  <main class="page-container">
 
-    <button id="ask">Ask Assistant</button>
+    <!-- Welcome Section -->
+    <section class="welcome-section">
+      <h2>Welcome to the School Street Pantry</h2>
 
-    <section id="result" class="result hidden">
-      <h2>Response</h2>
-      <p id="answer"></p>
-      <p id="source" class="source"></p>
+      <p>
+        Find information about pantry services, ask our
+        AI assistant questions, or register as a pantry
+        user or volunteer.
+      </p>
     </section>
+
+
+    <!-- AI Assistant Section -->
+    <section class="card assistant-card">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-label">PANTRY SUPPORT</span>
+          <h2>AI Pantry Assistant</h2>
+        </div>
+      </div>
+
+      <p class="section-description">
+        Ask questions about pantry eligibility, location,
+        registration, and volunteer opportunities.
+        Answers are based on available pantry reference information.
+      </p>
+
+      <div class="quick-actions">
+
+        <button type="button"
+          data-question="Who can use the pantry?">
+          Eligibility
+        </button>
+
+        <button type="button"
+          data-question="Where is the pantry located?">
+          Location
+        </button>
+
+        <button type="button"
+          data-question="How can I volunteer?">
+          Volunteering
+        </button>
+
+      </div>
+
+      <label for="question">Your Question</label>
+
+      <textarea
+        id="question"
+        rows="4"
+        maxlength="500"
+        placeholder="Example: What are the eligibility requirements?"
+      ></textarea>
+
+      <button type="button"
+        id="ask"
+        class="primary-button">
+        Ask Assistant
+      </button>
+
+      <section
+        id="result"
+        class="result hidden"
+        aria-live="polite">
+
+        <h3>Assistant Response</h3>
+
+        <p id="answer"></p>
+        <p id="source" class="source"></p>
+
+      </section>
+
+    </section>
+
+
+    <!-- Pantry Registration Section -->
+    <section class="card signup-card">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-label">GET INVOLVED</span>
+          <h2>Pantry Registration</h2>
+        </div>
+      </div>
+
+      <p class="section-description">
+        Register your interest as a pantry user or volunteer.
+        Submitting this form does not automatically approve
+        volunteer participation or create a login account.
+      </p>
+
+      <div class="form-grid">
+
+        <div class="form-group full-width">
+          <label for="signup-type">
+            Registration Type
+          </label>
+
+          <select id="signup-type">
+            <option value="pantry_user">
+              Pantry User
+            </option>
+
+            <option value="volunteer">
+              Volunteer
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="name">Full Name</label>
+
+          <input
+            type="text"
+            id="name"
+            maxlength="100"
+            autocomplete="name"
+            placeholder="Enter your full name"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+
+          <input
+            type="email"
+            id="email"
+            maxlength="254"
+            autocomplete="email"
+            placeholder="name@example.com"
+          >
+        </div>
+
+        <div class="form-group full-width">
+          <label for="phone">Phone Number</label>
+
+          <input
+            type="tel"
+            id="phone"
+            maxlength="30"
+            autocomplete="tel"
+            placeholder="Enter your phone number"
+          >
+        </div>
+
+        <div class="form-group full-width">
+          <label for="availability">
+            Availability / Additional Notes
+          </label>
+
+          <textarea
+            id="availability"
+            rows="3"
+            maxlength="1000"
+            placeholder="Example: Available Saturday mornings"
+          ></textarea>
+        </div>
+
+      </div>
+
+      <button
+        type="button"
+        id="signup-button"
+        class="primary-button">
+        Submit Registration
+      </button>
+
+      <section
+        id="signup-result"
+        class="result hidden"
+        aria-live="polite">
+
+        <h3>Registration Status</h3>
+        <p id="signup-message"></p>
+
+      </section>
+
+    </section>
+
+
+    <!-- Project Information -->
+    <section class="project-info">
+
+      <h3>About This Project</h3>
+
+      <p>
+        This individual academic project demonstrates
+        Flask, ChromaDB semantic retrieval, Qwen AI
+        generation through Ollama, and SQLite registration.
+      </p>
+
+    </section>
+
   </main>
 
 
-<script>
+  <!-- Footer -->
+  <footer class="site-footer">
 
-//
-// Pantry / Volunteer Signup
-//
+    <p>
+      ISU School Street Pantry | Academic Project Demo
+    </p>
 
-const signupButton =
-  document.getElementById("signup-button");
+    <p>
+      Not an official Illinois State University service.
+    </p>
 
-const signupResult =
-  document.getElementById("signup-result");
+  </footer>
 
-const signupMessage =
-  document.getElementById("signup-message");
 
+  <script>
 
-signupButton.addEventListener("click", async () => {
+    // ==================================================
+    // AI ASSISTANT
+    // ==================================================
 
-  const signupType =
-    document.getElementById("signup-type").value;
+    const questionBox =
+      document.getElementById("question");
 
-  const name =
-    document.getElementById("name").value.trim();
+    const askButton =
+      document.getElementById("ask");
 
-  const email =
-    document.getElementById("email").value.trim();
+    const result =
+      document.getElementById("result");
 
-  const phone =
-    document.getElementById("phone").value.trim();
+    const answer =
+      document.getElementById("answer");
 
-  const availability =
-    document.getElementById("availability").value.trim();
+    const source =
+      document.getElementById("source");
 
 
-  signupResult.classList.remove("hidden");
+    // Fill the question box using quick-action buttons.
+    document.querySelectorAll("[data-question]")
+      .forEach(button => {
 
+        button.addEventListener("click", () => {
+          questionBox.value = button.dataset.question;
+          questionBox.focus();
+        });
 
-  if (!name || !email) {
+      });
 
-    signupMessage.textContent =
-      "Please enter your name and email.";
 
-    return;
-  }
+    // Send the student's question to Flask.
+    askButton.addEventListener("click", async () => {
 
+      const question = questionBox.value.trim();
 
-  signupMessage.textContent =
-    "Submitting signup...";
+      result.classList.remove("hidden");
+      source.textContent = "";
 
+      if (!question) {
+        answer.textContent =
+          "Please enter a question.";
 
-  const response = await fetch("/api/signup", {
+        questionBox.focus();
+        return;
+      }
 
-    method: "POST",
+      answer.textContent =
+        "Searching verified pantry information...";
 
-    headers: {
-      "Content-Type": "application/json"
-    },
+      askButton.disabled = true;
+      askButton.textContent = "Processing Question...";
 
-    body: JSON.stringify({
-      signup_type: signupType,
-      name: name,
-      email: email,
-      phone: phone,
-      availability: availability
-    })
+      try {
 
-  });
+        const response = await fetch("/api/ask", {
+          method: "POST",
 
+          headers: {
+            "Content-Type": "application/json"
+          },
 
-  const data = await response.json();
+          body: JSON.stringify({
+            question: question
+          })
+        });
 
+        const data = await response.json();
 
-  if (!response.ok) {
+        if (!response.ok) {
+          answer.textContent =
+            data.error || "Unable to process your question.";
+          return;
+        }
 
-    signupMessage.textContent =
-      data.error || "Something went wrong.";
+        answer.textContent =
+          data.answer || "No answer was returned.";
 
-    return;
-  }
+        const details = [];
 
+        if (data.source) {
+          details.push(
+            `Source: ${data.source}`
+          );
+        }
 
-  signupMessage.textContent =
-    data.message;
+        if (data.response_method) {
+          details.push(
+            `Response method: ${data.response_method}`
+          );
+        }
 
+        source.textContent = details.join(" | ");
 
-  // Clear form after successful signup
-  document.getElementById("name").value = "";
-  document.getElementById("email").value = "";
-  document.getElementById("phone").value = "";
-  document.getElementById("availability").value = "";
+      } catch (error) {
 
-});
+        answer.textContent =
+          "Unable to connect to the assistant. Please try again.";
 
+      } finally {
 
-//
-// Existing AI Assistant
-//
+        askButton.disabled = false;
+        askButton.textContent = "Ask Assistant";
 
-const questionBox =
-  document.getElementById("question");
+      }
 
-const askButton =
-  document.getElementById("ask");
+    });
 
-const result =
-  document.getElementById("result");
 
-const answer =
-  document.getElementById("answer");
+    // ==================================================
+    // PANTRY USER / VOLUNTEER REGISTRATION
+    // ==================================================
 
-const source =
-  document.getElementById("source");
+    const signupButton =
+      document.getElementById("signup-button");
 
+    const signupResult =
+      document.getElementById("signup-result");
 
-document.querySelectorAll("[data-question]").forEach(btn => {
+    const signupMessage =
+      document.getElementById("signup-message");
 
-  btn.addEventListener("click", () => {
 
-    questionBox.value =
-      btn.dataset.question;
+    signupButton.addEventListener("click", async () => {
 
-  });
+      const signupType =
+        document.getElementById("signup-type").value;
 
-});
+      const name =
+        document.getElementById("name").value.trim();
 
+      const email =
+        document.getElementById("email").value.trim();
 
-askButton.addEventListener("click", async () => {
+      const phone =
+        document.getElementById("phone").value.trim();
 
-  const question =
-    questionBox.value.trim();
+      const availability =
+        document.getElementById("availability").value.trim();
 
-  if (!question) return;
+      signupResult.classList.remove("hidden");
 
+      // Validate required fields.
+      if (!name || !email) {
 
-  answer.textContent =
-    "Searching verified pantry information...";
+        signupMessage.textContent =
+          "Please enter your full name and email address.";
 
-  source.textContent = "";
+        return;
+      }
 
-  result.classList.remove("hidden");
+      // Basic email format validation.
+      const emailPattern =
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+      if (!emailPattern.test(email)) {
 
-  const response = await fetch("/api/ask", {
+        signupMessage.textContent =
+          "Please enter a valid email address.";
 
-    method: "POST",
+        return;
+      }
 
-    headers: {
-      "Content-Type": "application/json"
-    },
+      signupMessage.textContent =
+        "Submitting your registration...";
 
-    body: JSON.stringify({
-      question: question
-    })
+      signupButton.disabled = true;
+      signupButton.textContent = "Submitting...";
 
-  });
+      try {
 
+        const response = await fetch("/api/signup", {
+          method: "POST",
 
-  const data = await response.json();
+          headers: {
+            "Content-Type": "application/json"
+          },
 
+          body: JSON.stringify({
+            signup_type: signupType,
+            name: name,
+            email: email,
+            phone: phone,
+            availability: availability
+          })
+        });
 
-  if (!response.ok) {
+        const data = await response.json();
 
-    answer.textContent =
-      data.error || "Something went wrong.";
+        if (!response.ok) {
 
-    return;
-  }
+          signupMessage.textContent =
+            data.error || "Registration could not be completed.";
 
+          return;
+        }
 
-  answer.textContent =
-    data.answer;
+        signupMessage.textContent =
+          data.message || "Registration submitted successfully.";
 
-  source.textContent =
-    data.source
-      ? `Source: ${data.source}`
-      : "";
+        // Clear fields after successful registration.
+        document.getElementById("name").value = "";
+        document.getElementById("email").value = "";
+        document.getElementById("phone").value = "";
+        document.getElementById("availability").value = "";
 
-});
+      } catch (error) {
 
-</script>
+        signupMessage.textContent =
+          "Unable to connect to the server. Please try again.";
+
+      } finally {
+
+        signupButton.disabled = false;
+        signupButton.textContent = "Submit Registration";
+
+      }
+
+    });
+
+  </script>
 
 </body>
 </html>

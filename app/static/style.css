@@ -1,60 +1,390 @@
+
+/*
+ * IT 244 - ISU School Street Pantry
+ * Final Project Demo Stylesheet
+ *
+ * Design: ISU-inspired red, white, and charcoal
+ * Supports desktop, tablet, and mobile screens.
+ */
+
+/* Global design variables */
+:root {
+  --primary: #c8102e;
+  --primary-dark: #9f0d25;
+  --background: #f5f6f8;
+  --surface: #ffffff;
+  --text: #202632;
+  --muted: #667085;
+  --border: #dfe3e8;
+  --success-bg: #f0fdf4;
+  --radius: 14px;
+}
+
+/* Reset and base typography */
+* {
+  box-sizing: border-box;
+}
+
 body {
-  font-family: Arial, sans-serif;
-  background: #f3f4f6;
   margin: 0;
-  padding: 40px 20px;
+  padding: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.6;
 }
 
-.card {
-  max-width: 720px;
-  margin: auto;
-  background: white;
-  padding: 28px;
+/* Header */
+.site-header {
+  background: var(--primary);
+  color: white;
+  padding: 22px 24px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.header-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 58px;
+  height: 58px;
+  border: 2px solid rgba(255, 255, 255, 0.8);
   border-radius: 12px;
-  box-shadow: 0 6px 24px rgba(0,0,0,.08);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 1px;
 }
 
-h1 { margin-top: 0; }
+.brand h1 {
+  margin: 0;
+  font-size: 1.65rem;
+  line-height: 1.25;
+}
 
-.intro { line-height: 1.5; }
+.brand p {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
 
+.header-badge {
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 30px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Main page layout */
+.page-container {
+  width: min(100% - 36px, 960px);
+  margin: 38px auto 55px;
+}
+
+.welcome-section {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.welcome-section h2 {
+  font-size: 2rem;
+  line-height: 1.3;
+  margin: 0 0 12px;
+}
+
+.welcome-section p {
+  max-width: 700px;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  margin-bottom: 26px;
+  box-shadow: 0 8px 28px rgba(18, 29, 43, 0.055);
+}
+
+.assistant-card {
+  border-top: 5px solid var(--primary);
+}
+
+.signup-card {
+  border-top: 5px solid #344054;
+}
+
+/* Section headings */
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.section-label {
+  display: block;
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  margin-bottom: 5px;
+}
+
+.section-heading h2 {
+  font-size: 1.55rem;
+  margin: 0;
+}
+
+.section-description {
+  margin: 0 0 24px;
+  color: var(--muted);
+}
+
+/* Quick question buttons */
 .quick-actions {
   display: flex;
-  gap: 10px;
   flex-wrap: wrap;
-  margin: 20px 0;
+  gap: 10px;
+  margin: 20px 0 26px;
 }
 
-button {
-  border: 0;
+.quick-actions button {
+  background: #fff1f3;
+  color: var(--primary-dark);
+  border: 1px solid #f6c6cf;
+  padding: 10px 17px;
   border-radius: 8px;
-  padding: 10px 16px;
+  font-weight: 600;
   cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
 }
 
-#ask {
-  margin-top: 12px;
+.quick-actions button:hover {
+  background: #ffe1e7;
+  transform: translateY(-1px);
+}
+
+/* Form layout */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-size: 0.93rem;
+}
+
+input,
+select,
+textarea {
+  display: block;
   width: 100%;
-  font-weight: bold;
+  padding: 13px 14px;
+  border: 1px solid #cbd2da;
+  border-radius: 8px;
+  background: white;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 textarea {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 12px;
-  margin-top: 8px;
+  resize: vertical;
+  min-height: 100px;
 }
 
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.12);
+}
+
+/* Primary action buttons */
+.primary-button {
+  width: 100%;
+  padding: 13px 20px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.primary-button:hover:not(:disabled) {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+.primary-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Keyboard accessibility */
+button:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 3px;
+}
+
+/* AI response and registration messages */
 .result {
   margin-top: 24px;
-  padding: 16px;
+  padding: 20px;
   background: #f8fafc;
-  border-radius: 8px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: 10px;
 }
 
-.source {
-  font-size: .9rem;
-  color: #555;
+.result h3 {
+  margin: 0 0 10px;
+  font-size: 1.05rem;
 }
 
-.hidden { display: none; }
+.result p {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.result .source {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* About project */
+.project-info {
+  padding: 18px 22px;
+  border-radius: 10px;
+  background: #eceef2;
+  color: #475467;
+}
+
+.project-info h3 {
+  margin: 0 0 8px;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.project-info p {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+/* Footer */
+.site-footer {
+  text-align: center;
+  background: #202632;
+  color: #e5e7eb;
+  padding: 24px 20px;
+}
+
+.site-footer p {
+  margin: 3px 0;
+  font-size: 0.85rem;
+}
+
+/* Tablet and mobile */
+@media (max-width: 700px) {
+  .site-header {
+    padding: 18px 16px;
+  }
+
+  .header-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .brand h1 {
+    font-size: 1.3rem;
+  }
+
+  .brand-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 16px;
+  }
+
+  .page-container {
+    width: min(100% - 24px, 960px);
+    margin: 24px auto 36px;
+  }
+
+  .welcome-section h2 {
+    font-size: 1.5rem;
+  }
+
+  .card {
+    padding: 22px 18px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .full-width {
+    grid-column: auto;
+  }
+
+  .quick-actions button {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
