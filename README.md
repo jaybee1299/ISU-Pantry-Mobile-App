@@ -1,172 +1,114 @@
-
 # ISU School Street Pantry – AI Assistant and Registration System
 
-## Project Overview
+## About the Project
 
-This project is an individual IT 244 application developed for Illinois State University. It is a web-based prototype designed to help School Street Food Pantry users and prospective volunteers access pantry information and submit registration information.
+For my IT 244 individual project at Illinois State University, I developed a web application for the School Street Food Pantry. The idea behind the project was to make it easier for students to find information about the pantry and for people interested in volunteering to submit their information.
 
-The application combines a Flask web interface, a retrieval-based AI assistant, and a SQLite registration database.
+The application includes an AI assistant that answers questions about pantry services, eligibility, location, and volunteering. It also has registration forms for pantry users and volunteers. I built the backend using Python and Flask, used ChromaDB to search pantry information, and connected Qwen 2.5 3B through Ollama to generate answers.
 
-The AI assistant uses verified pantry FAQ reference data to answer questions about eligibility, location, pantry services, and volunteer opportunities. Qwen 2.5 3B runs locally through Ollama and generates responses using information retrieved from ChromaDB.
+This is a class project and is currently designed for local testing and demonstration. It is not an official Illinois State University application.
 
-The project is intended for academic demonstration and local testing. It is not an official Illinois State University application or a production pantry service.
+## What the Application Does
 
-## Project Objectives
+The application has two main functions.
 
-The primary objectives are to:
+**AI Pantry Assistant**
 
-1. Develop an accessible web-based interface for pantry users and volunteers.
-2. Provide answers to common pantry questions using reference information.
-3. Integrate a local language model with semantic search.
-4. Implement pantry user and volunteer registration.
-5. Validate submitted information and store signup records.
-6. Evaluate the prototype through functional testing.
-7. Document the system architecture, limitations, and future improvements.
+Users can type questions about the food pantry into the website. The application searches a small dataset of pantry questions and answers, retrieves relevant information, and uses Qwen to generate a response.
 
-## Technologies Used
+I also included quick-action buttons for common questions so users do not always have to type everything themselves.
 
-| Technology | Purpose |
+If the local AI model is unavailable, the application can return information directly from the retrieved FAQ data.
+
+**Pantry User and Volunteer Registration**
+
+The application has a registration form where users can select whether they are signing up as a pantry user or a volunteer.
+
+The form collects basic contact information and availability when applicable. After the information is submitted, Flask validates the fields and saves the registration in a local SQLite database.
+
+The application does not currently include account login or volunteer scheduling.
+
+## Software and Tools Used
+
+| Technology | How I Used It |
 |---|---|
-| Python | Backend programming |
-| Flask 3.0.3 | Web application and API endpoints |
-| HTML, CSS, JavaScript | Frontend interface |
-| Sentence Transformers 3.0.1 | Text embeddings |
+| Python | Main programming language |
+| Flask 3.0.3 | Backend and web application |
+| HTML, CSS, JavaScript | Website interface |
+| Sentence Transformers 3.0.1 | Converting text into embeddings |
 | all-MiniLM-L6-v2 | Embedding model |
-| ChromaDB 0.5.5 | Vector database and semantic retrieval |
-| Qwen 2.5 3B | Natural-language answer generation |
-| Ollama | Local language model runtime |
-| SQLite | Signup information storage |
-| pandas 2.2.2 | FAQ dataset processing |
+| ChromaDB 0.5.5 | Storing and searching pantry FAQ information |
+| Qwen 2.5 3B | Generating AI responses |
+| Ollama | Running Qwen locally |
+| SQLite | Storing registration information |
+| pandas 2.2.2 | Cleaning and preparing the dataset |
+| Visual Studio Code | Writing and testing code |
+| Git and GitHub | Version control and project documentation |
 
-## Main Application Features
+### Required Accounts, Models, and APIs
 
-### 1. AI Pantry Assistant
+A GitHub account is needed to manage the repository. Python and Ollama must be installed to run the application locally.
 
-Users can submit natural-language questions about the School Street Food Pantry.
+The application uses two models:
 
-The assistant:
+- `all-MiniLM-L6-v2` for generating text embeddings.
+- `qwen2.5:3b` for generating answers through Ollama.
 
-- Receives questions through the Flask backend.
-- Converts questions into embeddings.
-- Retrieves relevant FAQ information from ChromaDB.
-- Uses Qwen 2.5 3B to generate responses based on retrieved information.
-- Displays the answer and reference source.
-- Uses a retrieved FAQ answer as a fallback when Qwen is unavailable.
-- Provides guidance for certain questions outside the pantry's scope.
+The current Qwen setup runs locally and does not require a Hugging Face API key. An internet connection may be needed to install dependencies and download the models initially.
 
-The out-of-scope handling is a basic prototype feature and does not guarantee detection of every unrelated question.
+## Dataset
 
-### 2. Pantry User Registration
+I started with 10 frequently asked questions about the School Street Food Pantry. The information was collected from publicly available Illinois State University sources, including the Center for Civic Engagement, ISU News, and Redbird Life.
 
-The application includes a signup form for individuals interested in pantry services.
-
-The form collects registration information, performs basic validation, and saves successful submissions in SQLite.
-
-### 3. Volunteer Registration
-
-Prospective volunteers can submit their contact information and availability.
-
-The application validates the submitted fields, stores the registration record, and displays a confirmation message.
-
-Volunteer scheduling and account authentication are not implemented in the current prototype.
-
-### 4. Responsive Web Interface
-
-The application includes:
-
-- A pantry information and AI assistant section.
-- Quick-action questions.
-- A registration form.
-- Submission feedback.
-- Source information for AI responses.
-- A layout designed for desktop and mobile browsers.
-
-## Data Sources and Preparation
-
-The application uses an initial FAQ reference dataset containing 10 records and 6 columns.
-
-The dataset was manually compiled from publicly available information about the School Street Food Pantry.
-
-Reference sources include:
-
-- Illinois State University Center for Civic Engagement.
-- Illinois State University News.
-- Illinois State University Redbird Life.
-
-The reference data is intended for prototype development and should be reviewed against current official pantry information before production use.
-
-### Dataset Structure
+The dataset contains six columns:
 
 | Column | Description |
 |---|---|
-| id | Unique FAQ identifier |
-| category | Information category |
-| audience | Intended audience |
-| question | Common pantry question |
+| id | Unique identifier |
+| category | Type of question |
+| audience | Intended users |
+| question | Pantry-related question |
 | answer | Reference answer |
-| source | Source of information |
+| source | Where the information came from |
 
-### Data Files
+The original dataset is saved in `data/pantry_faq_raw.csv`.
 
-- `data/pantry_faq_raw.csv` – Original FAQ dataset.
-- `data/pantry_faq_clean.csv` – Cleaned FAQ dataset.
-- `scripts/clean_data.py` – Dataset preprocessing script.
-- `scripts/build_vector_db.py` – Embedding generation and ChromaDB creation.
+I used `scripts/clean_data.py` to remove unnecessary spaces, standardize values, check for missing information, and remove duplicate questions. The cleaned information is saved in `data/pantry_faq_clean.csv`.
 
-### Data Cleaning
+All 10 records were retained after cleaning.
 
-The preprocessing stage:
+The dataset is still small, so the assistant cannot answer every possible question about food assistance. Important pantry information should be checked against current official sources.
 
-1. Removes unnecessary whitespace.
-2. Standardizes category and audience values.
-3. Checks for missing required information.
-4. Removes duplicate questions.
-5. Produces a cleaned CSV file.
+## How the AI Works
 
-The original 10 records were retained after cleaning.
+When someone submits a question, the application follows these steps:
 
-## System Architecture
+1. Flask receives the question through `/api/ask`.
+2. Sentence Transformers converts the question into an embedding.
+3. ChromaDB searches for relevant information in the pantry FAQ dataset.
+4. The retrieved information is sent to Qwen through Ollama.
+5. Qwen generates an answer based on the available reference information.
+6. The website displays the answer and its source.
 
-The application has two main workflows.
+If Qwen is unavailable, the application can use a retrieved FAQ answer as a fallback.
 
-### AI Assistant Workflow
+This approach helps the assistant answer questions using the pantry information I provided instead of relying only on the language model's general knowledge.
 
-1. The user enters a pantry-related question.
-2. Flask receives the request through `/api/ask`.
-3. Sentence Transformers generates a question embedding.
-4. ChromaDB retrieves relevant FAQ documents.
-5. The retrieved reference information is passed to Qwen through Ollama.
-6. Qwen generates a natural-language answer.
-7. Flask returns the response to the web interface.
-8. The interface displays the answer and source information.
+## Registration and Database
 
-When the local model is unavailable, the application can return a retrieved FAQ answer instead.
+The registration feature uses SQLite to store information submitted through the website.
 
-### Registration Workflow
+When a user completes the registration form, the information is sent to `/api/signup`. Flask checks the submitted fields before saving the record.
 
-1. The user opens the registration form.
-2. The user selects Pantry User or Volunteer.
-3. The user enters the requested information.
-4. The form sends the information to `/api/signup`.
-5. Flask performs input validation.
-6. The signup record is stored in SQLite.
-7. The application displays a confirmation message.
+I used two different storage systems because they serve different purposes.
 
-### Database Architecture
+**ChromaDB** stores the pantry reference information and embeddings used by the AI assistant.
 
-The application separates reference data from operational data.
+**SQLite** stores pantry user and volunteer registration records.
 
-**ChromaDB**
+The SQLite database is generated locally and should not be uploaded to GitHub with real user information.
 
-Stores vector embeddings and reference documents used for pantry question answering.
-
-**SQLite**
-
-Stores pantry user and volunteer signup submissions.
-
-The SQLite database is local and is excluded from Git tracking to avoid publishing submitted personal information.
-
-## Project Structure
+## Project Files
 
 ```text
 ISU-Pantry-Mobile-App/
@@ -181,226 +123,178 @@ ISU-Pantry-Mobile-App/
 |-- data/
 |   |-- pantry_faq_raw.csv
 |   |-- pantry_faq_clean.csv
-|   |-- pantry_signups.db      (generated locally)
+|   |-- pantry_signups.db
 |
 |-- scripts/
 |   |-- clean_data.py
 |   |-- build_vector_db.py
 |
-|-- vector_db/                 (generated locally)
+|-- vector_db/
 |-- requirements.txt
 |-- README.md
 |-- .gitignore
 ```
 
-Generated databases, virtual environments, and local secrets are excluded from Git.
+The SQLite database and `vector_db` folder are generated locally. Virtual environments, generated databases, and private configuration files should be excluded from Git.
 
-## Installation and Setup
+## How to Run the Project
 
-The following instructions are intended for Windows PowerShell.
+These instructions are for Windows PowerShell.
 
-### 1. Install Prerequisites
+### Step 1: Install the Required Software
 
-Install:
+Install Python, Git, and Ollama.
 
-- Python
-- Git
-- Ollama
+Ollama can be downloaded from https://ollama.com/download.
 
-Ollama is available at:
+### Step 2: Clone the Repository
 
-https://ollama.com/download
-
-### 2. Clone the Repository
+Open a terminal and run:
 
 ```powershell
 git clone https://github.com/jaybee1299/ISU-Pantry-Mobile-App.git
 cd ISU-Pantry-Mobile-App
 ```
 
-### 3. Create a Python Virtual Environment
+### Step 3: Create a Virtual Environment
 
 ```powershell
 python -m venv .venv
 ```
 
-Activate it:
+### Step 4: Install Dependencies
 
 ```powershell
-.\.venv\Scripts\Activate.ps1
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-If PowerShell execution policy prevents activation, use the virtual environment's Python executable directly.
+Using the virtual environment's Python executable directly also works when PowerShell blocks the activation script.
 
-### 4. Install Python Dependencies
+### Step 5: Prepare the FAQ Data
 
 ```powershell
-python -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe scripts/clean_data.py
 ```
 
-The first installation may take some time because Sentence Transformers and ChromaDB install additional dependencies.
-
-### 5. Build the ChromaDB Knowledge Base
+### Step 6: Build the Vector Database
 
 ```powershell
-python scripts/build_vector_db.py
+.\.venv\Scripts\python.exe scripts/build_vector_db.py
 ```
 
-This command reads `data/pantry_faq_clean.csv`, generates embeddings, and creates the local `vector_db/` directory.
+This creates the local ChromaDB knowledge base from the cleaned FAQ data.
 
-The vector database is not stored in GitHub because it can be rebuilt from the included reference dataset.
-
-### 6. Download the Qwen Model
+### Step 7: Download the Qwen Model
 
 ```powershell
 ollama pull qwen2.5:3b
 ```
 
-Ensure the Ollama application or local service is running.
+Make sure Ollama is running. The application expects the local Ollama service at `http://127.0.0.1:11434`.
 
-The application expects Ollama to be available at:
-
-```text
-http://127.0.0.1:11434
-```
-
-### 7. Start the Flask Application
+### Step 8: Start the Application
 
 ```powershell
-python app/app.py
+.\.venv\Scripts\python.exe app\app.py
 ```
 
-### 8. Open the Website
-
-Open:
+Open the website in your browser:
 
 http://127.0.0.1:5000/
 
-The application should display the AI assistant and registration form.
+You should see the pantry assistant and registration form.
 
-## API Endpoints
+## Testing
 
-### POST /api/ask
+I tested the application locally using Visual Studio Code, Flask, Ollama, and a web browser.
 
-Accepts a user question and returns pantry-related information using the retrieval and AI workflow.
+Some of the tests included:
 
-The application can report whether the answer was generated through Qwen or provided through an alternative response method.
+- Starting the Flask server and opening the website.
+- Asking questions about pantry eligibility, location, and volunteering.
+- Checking whether Qwen generated responses using the retrieved pantry information.
+- Checking whether the assistant displayed reference sources.
+- Submitting pantry user and volunteer registrations.
+- Checking that registration records were saved in SQLite.
+- Submitting an invalid email to test form validation.
+- Asking an unrelated question to see how the assistant handled it.
 
-### POST /api/signup
+The main features worked during local testing. These tests were performed for the class prototype and do not replace formal security, performance, or usability testing.
 
-Accepts registration information for pantry users and volunteers.
+## Problems I Encountered
 
-The backend validates submitted information and saves successful submissions to the local SQLite database.
+### Setting Up the Python Environment
 
-## Testing and Evaluation
+One issue I encountered was that PowerShell would not allow me to activate my Python virtual environment. It displayed an error saying that scripts were disabled on the system.
 
-The prototype was tested locally using Visual Studio Code, Flask, Ollama, and a web browser.
+Instead of changing the execution policy, I ran Python directly from the virtual environment. For example, on my development computer, I used:
 
-| Test Case | Observed Result |
-|---|---|
-| Start Flask application | Passed |
-| Load web interface | Passed |
-| Ask an eligibility question | Passed |
-| Ask a pantry location question | Passed |
-| Ask about volunteering | Passed |
-| Generate a response using Qwen | Passed |
-| Display FAQ source information | Passed |
-| Submit volunteer registration | Passed |
-| Verify registration in SQLite | Passed |
-| Reject invalid email in the form | Passed |
-| Provide guidance for a tested unrelated question | Passed |
+```powershell
+.\.venv64\Scripts\python.exe app\app.py
+```
 
-The registration database was inspected directly using Python and SQLite queries. Test records were found for both pantry users and volunteers.
+This allowed me to run Flask without activating the environment.
 
-The assistant was tested using common pantry questions and returned responses through the local Qwen model.
+### Building the Vector Database
 
-These are functional prototype tests, not a formal security assessment, load test, or comprehensive AI accuracy evaluation.
+I had to make sure the pantry FAQ data was properly converted into embeddings and stored in ChromaDB.
 
-## Reliability and Error Handling
+I used the database-building script to create the collection and later rebuilt it while troubleshooting. I checked that the database files were present before testing the assistant again.
 
-The application includes basic validation for submitted questions and registration information.
+### Connecting the AI Model
 
-The AI assistant can use a retrieved FAQ response when the local Qwen model is unavailable.
+Getting the AI model connected was another part of the project that required extra work.
 
-Using local FAQ information helps keep responses relevant to the pantry, although generated answers may still contain errors. Users should verify important details against official pantry information.
+I initially explored using Qwen through Hugging Face. I later used Ollama to run Qwen 2.5 3B locally.
 
-## Design Decisions
+I tested the AI connection separately and then checked that the application could retrieve pantry information and generate responses.
 
-### Why Flask?
+### Saving Registration Information
 
-Flask is lightweight, integrates with Python-based AI libraries, and supports the backend API requirements of the prototype.
+I needed a way to keep registration information after a form was submitted.
 
-### Why SQLite?
-
-SQLite provides simple local persistent storage without requiring a separate database server.
-
-### Why ChromaDB?
-
-ChromaDB supports semantic retrieval from the pantry FAQ dataset and works with Sentence Transformers.
-
-### Why Qwen and Ollama?
-
-Qwen provides natural-language response generation, while Ollama allows the model to run locally without requiring a cloud-based AI service for inference.
-
-### Why Separate Databases?
-
-FAQ reference information and registration submissions have different purposes.
-
-ChromaDB is used for semantic retrieval, while SQLite is used for structured operational records.
-
-## Performance and Scalability
-
-The initial FAQ dataset contains only 10 records, so semantic retrieval operates on a small knowledge base.
-
-AI response speed depends on the local computer's processing resources and available memory.
-
-The current architecture is suitable for local academic demonstration. A production version would require additional performance testing, stronger security controls, and potentially a more scalable database and deployment environment.
+I added SQLite storage and input validation, then tested both pantry user and volunteer registrations. I also inspected the database to confirm that the records were saved.
 
 ## Current Limitations
 
-- The system is a local web prototype rather than a native mobile application.
-- The reference dataset contains only 10 FAQ records.
-- User authentication and account management are not implemented.
-- Volunteer scheduling is not implemented.
-- The application is not deployed for public use.
-- The system has not been tested with actual pantry users.
-- Formal load testing and security testing have not been completed.
-- AI answers require continued validation against official pantry information.
-- Additional privacy protections would be needed before storing real user information in production.
+There are still some features that would need to be added before this application could be used by the pantry.
+
+- The website currently runs locally and is not publicly hosted.
+- The FAQ dataset contains only 10 records.
+- There is no user login or account management system.
+- Volunteer scheduling has not been implemented.
+- The application has not been tested with actual pantry users.
+- More security and privacy protections would be needed before storing real registration information.
+- AI responses may still be inaccurate and should be checked against official pantry information.
 
 ## Future Improvements
 
-Potential improvements include:
+If I continue developing this project, I would like to expand the FAQ dataset, add more verified information about food assistance programs, and improve the assistant's ability to handle different questions.
 
-1. User authentication and account management.
-2. Volunteer scheduling and availability management.
-3. Additional verified pantry reference information.
-4. More comprehensive AI accuracy testing.
-5. Expanded backend validation and security protections.
-6. Secure deployment and database hosting.
-7. Accessibility and usability testing.
-8. Feedback collection from pantry staff and users.
+I would also like to add account login, volunteer scheduling, and a way for pantry staff to manage registrations.
 
-## Development Milestones
+Another improvement would be deploying the website so students and volunteers could access it from their own devices instead of only through my local computer.
 
-### Task 1 – Data Preparation and Initial AI Prototype
+## Project Progress
 
-Created and cleaned the pantry FAQ dataset, generated vector embeddings, and established the initial ChromaDB-based retrieval system.
+**Task 1 – Data Preparation**
 
-### Task 2 – Registration and Persistent Storage
+I collected the pantry FAQ information, cleaned the dataset, generated embeddings, and created the first ChromaDB knowledge base.
 
-Added pantry user and volunteer signup functionality, basic input validation, and SQLite persistence.
+**Task 2 – Registration**
 
-### Task 3 – AI Integration and System Evaluation
+I added registration forms for pantry users and volunteers, implemented input validation, and connected the application to SQLite.
 
-Integrated Qwen 2.5 3B through Ollama, connected AI generation to FAQ retrieval, and tested the registration and question-answering workflows.
+**Task 3 – AI Integration**
 
-### Final Project – Integration and Demonstration
+I connected Qwen through Ollama, used ChromaDB to retrieve relevant information, and tested the AI assistant.
 
-Refined the Flask backend, updated the web interface, verified AI-generated responses and signup persistence, improved error handling, and prepared the repository for demonstration.
+**Final Project**
 
-## Conclusion
+I brought the features together, tested the website and registration process, checked the AI responses, and updated the project documentation for the final demonstration.
 
-The ISU School Street Pantry AI Assistant and Registration System demonstrates the integration of a local language model, semantic search, and structured data storage in a single Flask application.
+## Final Notes
 
-The completed prototype supports pantry-related question answering and pantry user and volunteer registration. It provides a foundation for future development while remaining an academic demonstration system rather than a production service.
+This project gave me experience working with a Python web application, a local language model, a vector database, and a traditional database in the same system.
+
+The current version is a working class prototype. It shows how AI can be used to make pantry information easier to access, while also providing a starting point for future improvements.
