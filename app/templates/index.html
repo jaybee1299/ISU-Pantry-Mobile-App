@@ -1,4 +1,4 @@
-
+﻿
 <!doctype html>
 <html lang="en">
 
@@ -66,17 +66,20 @@
 
       <div class="quick-actions">
 
-        <button type="button"
+        <button
+          type="button"
           data-question="Who can use the pantry?">
           Eligibility
         </button>
 
-        <button type="button"
+        <button
+          type="button"
           data-question="Where is the pantry located?">
           Location
         </button>
 
-        <button type="button"
+        <button
+          type="button"
           data-question="How can I volunteer?">
           Volunteering
         </button>
@@ -92,7 +95,8 @@
         placeholder="Example: What are the eligibility requirements?"
       ></textarea>
 
-      <button type="button"
+      <button
+        type="button"
         id="ask"
         class="primary-button">
         Ask Assistant
@@ -155,8 +159,7 @@
             id="name"
             maxlength="100"
             autocomplete="name"
-            placeholder="Enter your full name"
-          >
+            placeholder="Enter your full name">
         </div>
 
         <div class="form-group">
@@ -167,8 +170,7 @@
             id="email"
             maxlength="254"
             autocomplete="email"
-            placeholder="name@example.com"
-          >
+            placeholder="name@example.com">
         </div>
 
         <div class="form-group full-width">
@@ -179,8 +181,7 @@
             id="phone"
             maxlength="30"
             autocomplete="tel"
-            placeholder="Enter your phone number"
-          >
+            placeholder="Enter your phone number">
         </div>
 
         <div class="form-group full-width">
@@ -250,9 +251,9 @@
 
   <script>
 
-    // ==================================================
+    // ==========================================
     // AI ASSISTANT
-    // ==================================================
+    // ==========================================
 
     const questionBox =
       document.getElementById("question");
@@ -269,8 +270,12 @@
     const source =
       document.getElementById("source");
 
+    // Remember recent questions in this browser tab.
+    // History resets when the page is refreshed.
+    const conversationHistory = [];
 
-    // Fill the question box using quick-action buttons.
+
+    // Fill the question box using quick actions.
     document.querySelectorAll("[data-question]")
       .forEach(button => {
 
@@ -282,7 +287,7 @@
       });
 
 
-    // Send the student's question to Flask.
+    // Send student questions to Flask.
     askButton.addEventListener("click", async () => {
 
       const question = questionBox.value.trim();
@@ -314,7 +319,8 @@
           },
 
           body: JSON.stringify({
-            question: question
+            question: question,
+            history: conversationHistory
           })
         });
 
@@ -329,6 +335,20 @@
         answer.textContent =
           data.answer || "No answer was returned.";
 
+        // Store only relevant, successful exchanges.
+        if (data.in_scope === true && data.answer) {
+
+          conversationHistory.push({
+            question: question,
+            answer: data.answer
+          });
+
+          // Keep the latest six exchanges.
+          if (conversationHistory.length > 6) {
+            conversationHistory.shift();
+          }
+        }
+
         const details = [];
 
         if (data.source) {
@@ -337,9 +357,9 @@
           );
         }
 
-        if (data.response_method) {
+        if (data.response_method || data.method) {
           details.push(
-            `Response method: ${data.response_method}`
+            `Response method: ${data.response_method || data.method}`
           );
         }
 
@@ -360,9 +380,9 @@
     });
 
 
-    // ==================================================
+    // ==========================================
     // PANTRY USER / VOLUNTEER REGISTRATION
-    // ==================================================
+    // ==========================================
 
     const signupButton =
       document.getElementById("signup-button");
@@ -393,24 +413,18 @@
 
       signupResult.classList.remove("hidden");
 
-      // Validate required fields.
       if (!name || !email) {
-
         signupMessage.textContent =
           "Please enter your full name and email address.";
-
         return;
       }
 
-      // Basic email format validation.
       const emailPattern =
         /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
       if (!emailPattern.test(email)) {
-
         signupMessage.textContent =
           "Please enter a valid email address.";
-
         return;
       }
 
@@ -441,17 +455,14 @@
         const data = await response.json();
 
         if (!response.ok) {
-
           signupMessage.textContent =
             data.error || "Registration could not be completed.";
-
           return;
         }
 
         signupMessage.textContent =
           data.message || "Registration submitted successfully.";
 
-        // Clear fields after successful registration.
         document.getElementById("name").value = "";
         document.getElementById("email").value = "";
         document.getElementById("phone").value = "";
